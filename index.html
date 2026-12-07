@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
   <meta name="description" content="Yasha V Achar — Software Engineer specializing in backend systems, distributed architectures, full-stack engineering, and applied AI." />
   <title>Yasha V Achar — Software Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,30 +25,67 @@
     }
 
     :root {
-      --cream: #faf7f2;
-      --cream-soft: #f3eee6;
-      --surface: #ffffff;
-      --pink: #f4c8c8;
-      --lavender: #d8d0f0;
-      --mint: #c8e8dc;
-      --peach: #f8dcc8;
-      --text: #221d1d;
-      --muted: #5c5353;
-      --muted-light: #756b6b;
-      --border: rgba(34, 29, 29, 0.09);
-      --border-strong: rgba(34, 29, 29, 0.16);
-      --accent: #7e3af2;
-      --accent-soft: #efe9fe;
-      --dark: #1d1818;
-      --dark-surface: #282121;
-      --shadow-sm: 0 4px 18px rgba(34, 29, 29, 0.04);
-      --shadow-md: 0 18px 46px rgba(34, 29, 29, 0.07);
-      --shadow-lg: 0 28px 70px rgba(34, 29, 29, 0.11);
+      color-scheme: light dark;
+      --cream: light-dark(#faf7f2, #121016);
+      --cream-soft: light-dark(#f3eee6, #1a1721);
+      --surface: light-dark(#ffffff, #1b1822);
+      --surface-elevated: light-dark(rgba(255, 255, 255, 0.94), rgba(29, 25, 38, 0.92));
+      --header-bg: light-dark(rgba(250, 247, 242, 0.84), rgba(18, 16, 22, 0.84));
+      --mobile-nav-bg: light-dark(rgba(250, 247, 242, 0.98), rgba(18, 16, 22, 0.98));
+      --pink: light-dark(#f4c8c8, #47242a);
+      --lavender: light-dark(#d8d0f0, #2e244d);
+      --mint: light-dark(#c8e8dc, #173a30);
+      --peach: light-dark(#f8dcc8, #452c1e);
+      --tile-amber: light-dark(#fdf0c4, #3d3014);
+      --tile-sky: light-dark(#e3f2fd, #1a2f45);
+      --tile-violet: light-dark(#efe9fe, #2b2047);
+      --text: light-dark(#221d1d, #f4efe8);
+      --muted: light-dark(#5c5353, #b7afc4);
+      --muted-light: light-dark(#756b6b, #8f879d);
+      --border: light-dark(rgba(34, 29, 29, 0.09), rgba(244, 239, 232, 0.11));
+      --border-strong: light-dark(rgba(34, 29, 29, 0.16), rgba(244, 239, 232, 0.22));
+      --accent: light-dark(#7e3af2, #a78bfa);
+      --accent-soft: light-dark(#efe9fe, rgba(167, 139, 250, 0.18));
+      --btn-primary-hover: light-dark(#362f2f, #ffffff);
+      --btn-outline-hover: light-dark(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.08));
+      --blob-opacity: 0.52;
+      --hero-back-bg: light-dark(linear-gradient(135deg, rgba(216, 208, 240, 0.72), rgba(200, 232, 220, 0.72)), linear-gradient(135deg, rgba(126, 58, 242, 0.28), rgba(52, 211, 153, 0.2)));
+      --hero-card-border: light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.14));
+      --banner-veil: light-dark(transparent, rgba(16, 13, 24, 0.45));
+      --banner-chip-bg: light-dark(rgba(255, 255, 255, 0.82), rgba(18, 16, 24, 0.82));
+      --metric-pill-bg: light-dark(rgba(200, 232, 220, 0.65), rgba(16, 185, 129, 0.18));
+      --metric-pill-fg: light-dark(#194d3b, #6ee7b7);
+      --extra-card-bg: light-dark(linear-gradient(155deg, #ffffff 0%, #f5f0ff 100%), linear-gradient(155deg, #1d1926 0%, #271f3b 100%));
+      --extra-card-border: light-dark(rgba(126, 58, 242, 0.22), rgba(167, 139, 250, 0.28));
+      --extra-badge-fg: light-dark(#4c1d95, #ddd6fe);
+      --dark: light-dark(#1d1818, #201b2c);
+      --on-dark: #faf7f2;
+      --on-dark-ink: #1d1818;
+      --shadow-sm: light-dark(0 4px 18px rgba(34, 29, 29, 0.04), 0 4px 18px rgba(0, 0, 0, 0.25));
+      --shadow-md: light-dark(0 18px 46px rgba(34, 29, 29, 0.07), 0 18px 46px rgba(0, 0, 0, 0.38));
+      --shadow-lg: light-dark(0 28px 70px rgba(34, 29, 29, 0.11), 0 28px 70px rgba(0, 0, 0, 0.48));
       --radius-lg: 24px;
       --radius-md: 16px;
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      accent-color: var(--accent);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --blob-opacity: 0.2;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --blob-opacity: 0.52;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --blob-opacity: 0.2;
+      }
     }
 
     html {
@@ -140,6 +186,16 @@
         transform: translate3d(-100px, -100px, 0);
         transition: width 0.18s ease, height 0.18s ease, background-color 0.18s ease;
       }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .cursor-dot {
+        mix-blend-mode: screen;
+        background: #d8b4fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .cursor-dot {
+          mix-blend-mode: screen;
+          background: #d8b4fe;
+        }
+      }
       .cursor-dot.is-hovering {
         width: 18px;
         height: 18px;
@@ -173,7 +229,7 @@
       top: 0;
       inset-inline: 0;
       z-index: 200;
-      background: rgba(250, 247, 242, 0.84);
+      background: var(--header-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -227,6 +283,120 @@
 
     .nav-links a:hover {
       color: var(--text);
+    }
+
+    header nav {
+      margin-left: auto;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .theme-opt-to-light {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-dark {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-light {
+      display: inline-flex;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-dark {
+        display: none;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-light {
+        display: inline-flex;
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .theme-opt-to-light {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-dark {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-light {
+      display: inline-flex;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-dark {
+        display: none;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-light {
+        display: inline-flex;
+      }
     }
 
     .nav-toggle {
@@ -331,7 +501,7 @@
     }
 
     .btn-primary:hover {
-      background: #362f2f;
+      background: var(--btn-primary-hover);
     }
 
     .btn-outline {
@@ -342,7 +512,7 @@
 
     .btn-outline:hover {
       border-color: var(--text);
-      background: rgba(255, 255, 255, 0.65);
+      background: var(--btn-outline-hover);
     }
 
     /* Hero Section with Interactive 3D Stage */
@@ -360,7 +530,7 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(80px);
-      opacity: 0.52;
+      opacity: var(--blob-opacity);
       pointer-events: none;
     }
 
@@ -500,16 +670,16 @@
       position: absolute;
       inset: 14px -14px -14px 14px;
       border-radius: 26px;
-      background: linear-gradient(135deg, rgba(216, 208, 240, 0.72), rgba(200, 232, 220, 0.72));
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: var(--hero-back-bg);
+      border: 1px solid var(--hero-card-border);
       transform: translateZ(-28px);
       pointer-events: none;
     }
 
     .hero-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--surface-elevated);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--hero-card-border);
       border-radius: 26px;
       padding: 2rem;
       box-shadow: var(--shadow-lg);
@@ -605,18 +775,19 @@
       font-weight: 500;
     }
 
-    .chip.mint { background: var(--mint); color: #194d3b; }
-    .chip.peach { background: var(--peach); color: #693e22; }
-    .chip.lav { background: var(--lavender); color: #3d2c7a; }
-    .chip.pink { background: var(--pink); color: #692828; }
-    .chip.amber { background: #fdf0c4; color: #5f470c; }
+    .chip.mint { background: var(--mint); color: light-dark(#194d3b, #a7f3d0); }
+    .chip.peach { background: var(--peach); color: light-dark(#693e22, #fed7aa); }
+    .chip.lav { background: var(--lavender); color: light-dark(#3d2c7a, #ddd6fe); }
+    .chip.pink { background: var(--pink); color: light-dark(#692828, #fecdd3); }
+    .chip.amber { background: var(--tile-amber); color: light-dark(#5f470c, #fde68a); }
 
     .floating-3d-pill {
       position: absolute;
       bottom: -14px;
       right: -14px;
       background: var(--dark);
-      color: var(--cream);
+      color: var(--on-dark);
+      border: 1px solid var(--border-strong);
       padding: 0.65rem 1rem;
       border-radius: 14px;
       font-family: var(--font-mono);
@@ -918,13 +1089,22 @@
       overflow: hidden;
     }
 
+    .project-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--banner-veil);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .project-banner::after {
       content: "";
       position: absolute;
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.25);
       right: -32px;
       bottom: -44px;
       pointer-events: none;
@@ -944,7 +1124,7 @@
       font-weight: 500;
       padding: 0.26rem 0.65rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
+      background: var(--banner-chip-bg);
       color: var(--text);
       backdrop-filter: blur(6px);
     }
@@ -952,8 +1132,12 @@
     .project-date {
       font-family: var(--font-mono);
       font-size: 0.73rem;
+      font-weight: 500;
       color: var(--text);
-      opacity: 0.78;
+      background: var(--banner-chip-bg);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
     }
 
     .project-glyph {
@@ -962,7 +1146,7 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--banner-chip-bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1014,8 +1198,8 @@
     .project-metric-pill {
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      color: #194d3b;
-      background: rgba(200, 232, 220, 0.65);
+      color: var(--metric-pill-fg);
+      background: var(--metric-pill-bg);
       padding: 0.35rem 0.7rem;
       border-radius: 8px;
       margin-bottom: 1.15rem;
@@ -1054,8 +1238,8 @@
     }
 
     .extra-card {
-      background: linear-gradient(155deg, #ffffff 0%, #f5f0ff 100%);
-      border: 1px solid rgba(126, 58, 242, 0.22);
+      background: var(--extra-card-bg);
+      border: 1px solid var(--extra-card-border);
       border-radius: 22px;
       padding: 1.8rem;
       display: flex;
@@ -1077,8 +1261,8 @@
       padding: 0.28rem 0.7rem;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: #4c1d95;
-      border: 1px solid rgba(126, 58, 242, 0.25);
+      color: var(--extra-badge-fg);
+      border: 1px solid var(--extra-card-border);
     }
 
     .extra-card h3 {
@@ -1197,7 +1381,8 @@
 
     .contact-shell {
       background: var(--dark);
-      color: var(--cream);
+      color: var(--on-dark);
+      border: 1px solid var(--border);
       border-radius: 32px;
       padding: 4rem 3.5rem;
       display: grid;
@@ -1212,7 +1397,7 @@
     }
 
     .contact-shell .section-title {
-      color: var(--cream);
+      color: var(--on-dark);
     }
 
     .contact-shell .section-title em {
@@ -1241,14 +1426,14 @@
     }
 
     .contact-direct a {
-      color: var(--cream);
+      color: var(--on-dark);
       text-decoration: none;
       border-bottom: 1px solid rgba(250, 247, 242, 0.3);
       transition: border-color 0.2s ease;
     }
 
     .contact-direct a:hover {
-      border-bottom-color: var(--cream);
+      border-bottom-color: var(--on-dark);
     }
 
     .contact-form {
@@ -1309,8 +1494,8 @@
     }
 
     .contact-form .btn-primary {
-      background: var(--cream);
-      color: var(--text);
+      background: var(--on-dark);
+      color: var(--on-dark-ink);
       justify-self: start;
       margin-top: 0.3rem;
     }
@@ -1397,14 +1582,72 @@
       .footer-inner {
         padding-inline: 1.35rem;
       }
-      .nav-toggle {
+      header nav {
+        margin-left: 0;
+      }
+      .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .theme-opt-to-light {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-dark {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-to-light {
+      display: inline-flex;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-dark {
+        display: none;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-to-light {
+        display: inline-flex;
+      }
+    }
+
+    .nav-toggle {
         display: inline-flex;
       }
       .nav-links {
         position: absolute;
         top: 100%;
         inset-inline: 0;
-        background: rgba(250, 247, 242, 0.98);
+        background: var(--mobile-nav-bg);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
         padding: 1.25rem 1.35rem 1.6rem;
@@ -1454,20 +1697,6 @@
         <span>yasha.dev</span>
         <span class="nav-logo-mark" aria-hidden="true">✦</span>
       </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        id="navToggle"
-        aria-expanded="false"
-        aria-controls="primaryNavLinks"
-        aria-label="Toggle navigation menu"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
       <nav aria-label="Primary">
         <ul class="nav-links" id="primaryNavLinks">
           <li><a href="#about">About</a></li>
@@ -1479,6 +1708,34 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle">
+          <span class="theme-opt theme-opt-to-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Dark</span>
+            <span class="visually-hidden">mode — switch to dark theme</span>
+          </span>
+          <span class="theme-opt theme-opt-to-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span>Light</span>
+            <span class="visually-hidden">mode — switch to light theme</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="primaryNavLinks"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1696,7 +1953,7 @@
 
           <article class="skill-card reveal">
             <div class="skill-head">
-              <div class="skill-icon" style="background: #fdf0c4;" aria-hidden="true">
+              <div class="skill-icon" style="background: var(--tile-amber);" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               </div>
               <h3>Tools &amp; CI/CD</h3>
@@ -1712,7 +1969,7 @@
 
           <article class="skill-card reveal">
             <div class="skill-head">
-              <div class="skill-icon" style="background: #e3f2fd;" aria-hidden="true">
+              <div class="skill-icon" style="background: var(--tile-sky);" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               </div>
               <h3>Testing</h3>
@@ -1727,7 +1984,7 @@
 
           <article class="skill-card reveal">
             <div class="skill-head">
-              <div class="skill-icon" style="background: #efe9fe;" aria-hidden="true">
+              <div class="skill-icon" style="background: var(--tile-violet);" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v2a6 6 0 0 0 12 0v-2"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
               </div>
               <h3>AI / ML</h3>
@@ -2268,6 +2525,60 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    // Color Scheme Toggle (two-state override synced with <meta name="color-scheme">)
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeToggle = document.getElementById('themeToggle');
+    let redraw3DCanvas = null;
+
+    function getStoredScheme() {
+      try {
+        const val = localStorage.getItem('color-scheme');
+        return val === 'light' || val === 'dark' ? val : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function isDarkActive() {
+      const stored = getStoredScheme();
+      return (stored ?? (systemDarkQuery.matches ? 'dark' : 'light')) === 'dark';
+    }
+
+    function syncThemeMeta(scheme) {
+      colorSchemeMeta.content = scheme ?? 'light dark';
+      if (redraw3DCanvas) redraw3DCanvas();
+    }
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const osScheme = systemDarkQuery.matches ? 'dark' : 'light';
+        const current = getStoredScheme() ?? osScheme;
+        const target = current === 'dark' ? 'light' : 'dark';
+        try {
+          if (target !== osScheme) {
+            localStorage.setItem('color-scheme', target);
+            syncThemeMeta(target);
+          } else {
+            localStorage.removeItem('color-scheme');
+            syncThemeMeta(null);
+          }
+        } catch {
+          syncThemeMeta(target);
+        }
+      });
+
+      window.addEventListener('storage', e => {
+        if (e.key === 'color-scheme') {
+          syncThemeMeta(getStoredScheme());
+        }
+      });
+
+      systemDarkQuery.addEventListener('change', () => {
+        if (redraw3DCanvas) redraw3DCanvas();
+      });
+    }
+
     // Mobile Navigation Toggle
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('primaryNavLinks');
@@ -2398,26 +2709,33 @@
         const radius = Math.min(width, height) * 0.43;
         const pts = rawVerts.map(v => project(v, rotX, rotY, radius));
 
+        const dark = isDarkActive();
+        const rgb = dark ? '167, 139, 250' : '126, 58, 242';
+
         edges.forEach(([a, b]) => {
           const avgZ = (pts[a].z + pts[b].z) * 0.5;
-          const alpha = 0.09 + ((avgZ + 1) * 0.5) * 0.17;
+          const alpha = (dark ? 0.14 : 0.09) + ((avgZ + 1) * 0.5) * (dark ? 0.26 : 0.17);
           ctx.beginPath();
           ctx.moveTo(pts[a].x, pts[a].y);
           ctx.lineTo(pts[b].x, pts[b].y);
-          ctx.strokeStyle = `rgba(126, 58, 242, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 1.25;
           ctx.stroke();
         });
 
         pts.forEach(p => {
-          const alpha = 0.16 + ((p.z + 1) * 0.5) * 0.28;
+          const alpha = (dark ? 0.24 : 0.16) + ((p.z + 1) * 0.5) * (dark ? 0.35 : 0.28);
           ctx.beginPath();
           ctx.arc(p.x, p.y, 2.6 + (p.z + 1) * 0.9, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(126, 58, 242, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.fill();
         });
       }
 
+      redraw3DCanvas = draw3D;
+
+      redraw3DCanvas = draw3D;
+ 
       resizeCanvas();
       window.addEventListener('resize', () => {
         resizeCanvas();
